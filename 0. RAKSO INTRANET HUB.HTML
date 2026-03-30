@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rakso Intranet Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:   #003087;
+  --navy2:  #1a4a9a;
+  --navy3:  #2d6a9a;
+  --green:  #1a7a3c;
+  --orange: #c05000;
+  --red:    #c0392b;
+  --yellow: #b26000;
+  --purple: #7b2fa6;
+  --teal:   #0e7490;
+  --bg:     #f0f2f8;
+  --white:  #ffffff;
+  --border: #e4e4e4;
+  --text:   #111111;
+  --text2:  #767676;
+  --radius: 14px;
+  --shadow: 0 2px 14px rgba(0,0,0,0.07);
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ════════════════════════════
+   LOGIN
+════════════════════════════ */
+#login-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #001f5c 0%, #003087 50%, #1a4a9a 100%);
+  position: relative;
+  overflow: hidden;
+}
+#login-screen::before {
+  content: '';
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.03);
+  top: -200px; right: -150px;
+}
+#login-screen::after {
+  content: '';
+  position: absolute;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.03);
+  bottom: -150px; left: -100px;
+}
+.login-card {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 44px 40px 36px;
+  width: 380px;
+  max-width: 95vw;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  position: relative;
+  z-index: 1;
+}
+.login-logo-wrap {
+  text-align: center;
+  margin-bottom: 28px;
+}
+.login-logo {
+  height: 54px;
+  object-fit: contain;
+}
+.login-logo-fallback {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.login-logo-icon {
+  width: 48px; height: 48px;
+  background: var(--navy);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; font-weight: 800; color: #fff;
+}
+.login-logo-text {
+  text-align: left;
+}
+.login-logo-text strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: 0.5px;
+}
+.login-logo-text span {
+  font-size: 10px;
+  color: var(--text2);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.login-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 0 0 24px;
+}
+.login-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text2);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: block;
+  margin-bottom: 6px;
+}
+.login-input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bg);
+  outline: none;
+  margin-bottom: 14px;
+  transition: border-color .15s, background .15s;
+}
+.login-input:focus {
+  border-color: var(--navy2);
+  background: #fff;
+}
+.login-btn {
+  width: 100%;
+  padding: 13px;
+  background: linear-gradient(90deg, var(--navy), var(--navy2));
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+  transition: opacity .15s;
+}
+.login-btn:hover { opacity: 0.88; }
+.login-error {
+  display: none;
+  background: #fdecea;
+  color: var(--red);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 9px 12px;
+  border-radius: 8px;
+  margin-top: 12px;
+  text-align: center;
+}
+.login-error.show { display: block; }
+.login-footer {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 11px;
+  color: var(--text2);
+}
+
+/* ════════════════════════════
+   HUB SCREEN
+════════════════════════════ */
+#hub-screen { display: none; min-height: 100vh; flex-direction: column; }
+#hub-screen.active { display: flex; }
+
+/* TOP NAV */
+.topnav {
+  height: 56px;
+  background: linear-gradient(90deg, var(--navy), var(--navy2));
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 14px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+.topnav-logo {
+  height: 30px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+.topnav-brand {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+.topnav-sub {
+  color: rgba(255,255,255,0.55);
+  font-size: 11px;
+  font-weight: 500;
+}
+.topnav-spacer { flex: 1; }
+.topnav-date {
+  color: rgba(255,255,255,0.7);
+  font-size: 12px;
+  font-family: 'DM Mono', monospace;
+  white-space: nowrap;
+}
+.topnav-user {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.topnav-avatar {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 800; color: #fff;
+  border: 2px solid rgba(255,255,255,0.35);
+  flex-shrink: 0;
+}
+.topnav-info { text-align: right; }
+.topnav-name {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.topnav-role {
+  color: rgba(255,255,255,0.6);
+  font-size: 10px;
+  font-weight: 500;
+}
+.topnav-logout {
+  background: rgba(255,255,255,0.12);
+  border: 1.5px solid rgba(255,255,255,0.25);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background .15s;
+  white-space: nowrap;
+}
+.topnav-logout:hover { background: rgba(255,255,255,0.22); }
+
+/* LAYOUT */
+.hub-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 220px;
+  background: var(--white);
+  border-right: 1.5px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  overflow-y: auto;
+  padding: 16px 0 24px;
+}
+.sb-section-label {
+  font-size: 9px;
+  font-weight: 800;
+  color: var(--text2);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 0 16px;
+  margin: 14px 0 6px;
+}
+.sb-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px;
+  cursor: pointer;
+  border-radius: 0;
+  transition: background .12s;
+  position: relative;
+  border-left: 3px solid transparent;
+}
+.sb-item:hover { background: #f0f2f8; }
+.sb-item.active {
+  background: #eef2ff;
+  border-left-color: var(--navy2);
+}
+.sb-item.active .sb-label { color: var(--navy2); font-weight: 700; }
+.sb-icon { font-size: 15px; flex-shrink: 0; width: 20px; text-align: center; }
+.sb-label { font-size: 13px; font-weight: 500; color: var(--text); flex: 1; }
+.sb-badge {
+  background: var(--navy2);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 10px;
+  min-width: 20px;
+  text-align: center;
+}
+.sb-badge.red { background: var(--red); }
+.sb-badge.green { background: var(--green); }
+
+/* SYSTEM BUTTONS */
+.sb-sys-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 6px;
+  padding: 6px 14px 4px;
+}
+.sys-btn {
+  padding: 7px 4px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: center;
+  transition: all .15s;
+  letter-spacing: 0.3px;
+}
+.sys-btn.tom { background:#eef2ff; color:var(--navy2); border-color:#c5d4f5; }
+.sys-btn.tom:hover { background:var(--navy2); color:#fff; }
+.sys-btn.tkt { background:#e8f5ee; color:var(--green); border-color:#b7dfc5; }
+.sys-btn.tkt:hover { background:var(--green); color:#fff; }
+.sys-btn.dom { background:#fff3e0; color:var(--orange); border-color:#ffd599; }
+.sys-btn.dom:hover { background:var(--orange); color:#fff; }
+.sys-btn.hr  { background:#f3e8ff; color:var(--purple); border-color:#d4aff5; }
+.sys-btn.hr:hover  { background:var(--purple); color:#fff; }
+.sys-btn.abs { background:#fdecea; color:var(--red); border-color:#f5b7b1; }
+.sys-btn.abs:hover { background:var(--red); color:#fff; }
+
+/* DEPT FILTER ITEMS */
+.sb-dept-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  cursor: pointer;
+  transition: background .12s;
+  border-left: 3px solid transparent;
+}
+.sb-dept-item:hover { background: #f0f2f8; }
+.sb-dept-item.active { background: #eef2ff; border-left-color: var(--navy3); }
+.sb-dept-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.sb-dept-label { font-size: 12px; font-weight: 500; color: var(--text); flex: 1; }
+.sb-dept-count { font-size: 10px; color: var(--text2); font-family: 'DM Mono', monospace; }
+
+/* MAIN CONTENT */
+.hub-main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ════════════════════════════
+   NOTICE BANNER
+════════════════════════════ */
+.notice-banner {
+  background: linear-gradient(90deg, var(--navy), var(--navy2));
+  border-radius: 10px;
+  padding: 11px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+  min-height: 44px;
+  overflow: hidden;
+}
+.nb-badge {
+  background: rgba(255,255,255,0.18);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 20px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.nb-text {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nb-date { color: rgba(255,255,255,0.65); font-size: 11px; flex-shrink: 0; }
+.nb-nav { display: flex; gap: 5px; flex-shrink: 0; }
+.nb-btn {
+  background: rgba(255,255,255,0.15);
+  border: none; color: #fff;
+  width: 24px; height: 24px;
+  border-radius: 6px; cursor: pointer;
+  font-size: 12px;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .15s;
+}
+.nb-btn:hover { background: rgba(255,255,255,0.3); }
+
+/* ════════════════════════════
+   SECTION PAGES
+════════════════════════════ */
+.section-page { display: none; }
+.section-page.active { display: block; }
+.page-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ════════════════════════════
+   DASHBOARD GRID
+════════════════════════════ */
+.dash-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* ════════════════════════════
+   CARD BASE
+════════════════════════════ */
+.card {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.card-header {
+  padding: 13px 18px 10px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+.card-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--navy);
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.card-body {
+  padding: 14px 18px;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ════════════════════════════
+   CALENDAR
+════════════════════════════ */
+.cal-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.cal-nav-btn {
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 7px;
+  width: 28px; height: 28px;
+  cursor: pointer; font-size: 13px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--navy2);
+  transition: all .15s;
+}
+.cal-nav-btn:hover { background: var(--navy2); color: #fff; border-color: var(--navy2); }
+.cal-month { font-size: 14px; font-weight: 700; color: var(--navy); }
+.cal-legend {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.leg-item { display: flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 600; color: var(--text2); }
+.leg-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.cal-dow {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 2px;
+}
+.cal-dow span {
+  text-align: center;
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--text2);
+  padding: 3px 0;
+  text-transform: uppercase;
+}
+.cal-dow span:first-child { color: var(--red); }
+.cal-dow span:last-child  { color: var(--navy3); }
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+.cal-cell {
+  aspect-ratio: 1;
+  border-radius: 7px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 3px 1px 1px;
+  cursor: pointer;
+  transition: background .12s;
+  min-width: 0;
+}
+.cal-cell:hover { background: #eef2ff; }
+.cal-cell.empty { cursor: default; pointer-events: none; }
+.cal-cell.today .cal-num {
+  background: var(--navy);
+  color: #fff;
+  border-radius: 50%;
+  width: 20px; height: 20px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700;
+}
+.cal-cell.sunday  .cal-num { color: var(--red); }
+.cal-cell.saturday .cal-num { color: var(--navy3); }
+.cal-num {
+  font-size: 10px;
+  font-weight: 600;
+  width: 20px; height: 20px;
+  display: flex; align-items: center; justify-content: center;
+  line-height: 1;
+}
+.cal-dots {
+  display: flex; gap: 2px;
+  flex-wrap: wrap; justify-content: center;
+  margin-top: 1px;
+}
+.cal-dot { width: 4px; height: 4px; border-radius: 50%; }
+
+/* ════════════════════════════
+   MY STATUS
+════════════════════════════ */
+.status-leave-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.leave-box {
+  background: linear-gradient(135deg, #f0f4ff, #e8efff);
+  border: 1.5px solid #c5d4f5;
+  border-radius: 10px;
+  padding: 14px;
+  text-align: center;
+}
+.leave-box-label { font-size: 10px; font-weight: 700; color: var(--text2); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+.leave-box-num { font-family: 'DM Mono', monospace; font-size: 32px; font-weight: 500; color: var(--navy2); line-height: 1; }
+.leave-box-num.low { color: var(--orange); }
+.leave-box-sub { font-size: 10px; color: var(--text2); margin-top: 3px; }
+.leave-apply-btn {
+  display: block; width: 100%;
+  margin-bottom: 14px;
+  padding: 9px;
+  background: var(--navy); color: #fff;
+  border: none; border-radius: 8px;
+  font-size: 12px; font-weight: 700;
+  cursor: pointer; font-family: inherit;
+  transition: background .15s;
+}
+.leave-apply-btn:hover { background: var(--navy2); }
+.status-sub-title {
+  font-size: 10px; font-weight: 800;
+  color: var(--text2);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 8px;
+}
+.upcoming-list { display: flex; flex-direction: column; gap: 6px; }
+.upcoming-item {
+  display: flex; align-items: flex-start;
+  gap: 9px; padding: 8px 11px;
+  background: var(--bg); border-radius: 8px;
+  border-left: 3px solid var(--navy2);
+}
+.upcoming-item.holiday  { border-left-color: var(--red); }
+.upcoming-item.deadline { border-left-color: var(--orange); }
+.upcoming-item.personal { border-left-color: var(--green); }
+.upcoming-date { font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 500; color: var(--navy2); flex-shrink: 0; width: 38px; }
+.upcoming-text { font-size: 12px; font-weight: 500; color: var(--text); flex: 1; line-height: 1.35; }
+.upcoming-tag { font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 10px; margin-left: auto; flex-shrink: 0; }
+.tag-holiday  { background:#fdecea; color:var(--red); }
+.tag-deadline { background:#fff3e0; color:var(--orange); }
+.tag-personal { background:#e8f5ee; color:var(--green); }
+.tag-event    { background:#e8eeff; color:var(--navy2); }
+
+/* ════════════════════════════
+   NOTICE LIST (Dashboard)
+════════════════════════════ */
+.notice-list { display: flex; flex-direction: column; }
+.notice-item {
+  display: flex; align-items: flex-start;
+  gap: 11px; padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer; transition: background .12s;
+}
+.notice-item:last-child { border-bottom: none; }
+.notice-item:hover { background:#f7f8ff; margin:0 -18px; padding-left:18px; padding-right:18px; }
+.notice-cat {
+  font-size: 9px; font-weight: 700;
+  padding: 3px 8px; border-radius: 10px;
+  flex-shrink: 0; white-space: nowrap; margin-top: 2px;
+}
+.cat-general { background:#e8eeff; color:var(--navy2); }
+.cat-hr      { background:#e8f5ee; color:var(--green); }
+.cat-system  { background:#fff3e0; color:var(--orange); }
+.cat-ops     { background:#f3e8ff; color:var(--purple); }
+.cat-finance { background:#fdecea; color:var(--red); }
+.notice-content { flex: 1; min-width: 0; }
+.notice-title { font-size: 13px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 2px; }
+.notice-meta  { font-size: 11px; color: var(--text2); }
+.notice-unread-dot { width: 7px; height: 7px; background: var(--navy2); border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+
+/* ════════════════════════════
+   STAFF BOARD (Dashboard)
+════════════════════════════ */
+.board-write-btn {
+  background: var(--navy); color: #fff;
+  border: none; border-radius: 8px;
+  padding: 6px 13px; font-size: 11px; font-weight: 700;
+  cursor: pointer; font-family: inherit;
+  transition: background .15s;
+}
+.board-write-btn:hover { background: var(--navy2); }
+.board-list { display: flex; flex-direction: column; }
+.board-item {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer; transition: background .12s;
+}
+.board-item:last-child { border-bottom: none; }
+.board-item:hover { background:#f7f8ff; margin:0 -18px; padding-left:18px; padding-right:18px; }
+.board-top { display: flex; align-items: center; gap: 7px; margin-bottom: 4px; }
+.board-cat { font-size: 9px; font-weight: 700; padding: 2px 7px; border-radius: 10px; }
+.bcat-suggest  { background:#e8eeff; color:var(--navy2); }
+.bcat-share    { background:#e8f5ee; color:var(--green); }
+.bcat-question { background:#fff3e0; color:var(--orange); }
+.bcat-info     { background:#f3f3f3; color:var(--text2); }
+.board-title { font-size: 13px; font-weight: 600; color: var(--text); flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.board-meta { font-size: 11px; color: var(--text2); display: flex; align-items: center; gap: 10px; }
+.board-like { display: flex; align-items: center; gap: 4px; }
+.board-like button { background: none; border: none; cursor: pointer; font-size: 13px; padding: 0; transition: transform .1s; }
+.board-like button:hover { transform: scale(1.3); }
+
+/* ════════════════════════════
+   NOTICE PAGE
+════════════════════════════ */
+.notice-page-list { display: flex; flex-direction: column; gap: 10px; }
+.notice-page-card {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: box-shadow .15s;
+}
+.notice-page-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+.notice-page-top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.notice-page-title { font-size: 14px; font-weight: 700; color: var(--text); flex: 1; }
+.notice-page-body  { font-size: 13px; color: var(--text2); line-height: 1.6; }
+.notice-page-date  { font-size: 11px; color: var(--text2); margin-top: 8px; }
+
+/* ════════════════════════════
+   TOOLS PAGE
+════════════════════════════ */
+.tools-search-bar {
+  display: flex; gap: 10px;
+  margin-bottom: 14px;
+}
+.tools-search-input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 9px;
+  font-family: inherit; font-size: 13px; color: var(--text);
+  background: var(--white); outline: none;
+  transition: border-color .15s;
+}
+.tools-search-input:focus { border-color: var(--navy2); }
+.tools-chips { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 16px; }
+.tool-chip {
+  padding: 5px 13px;
+  border-radius: 20px;
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  font-size: 11px; font-weight: 600;
+  color: var(--text2); cursor: pointer;
+  transition: all .15s;
+}
+.tool-chip:hover  { border-color: var(--navy2); color: var(--navy2); }
+.tool-chip.active { background: var(--navy2); color: #fff; border-color: var(--navy2); }
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+.tool-card {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 16px 16px;
+  cursor: pointer;
+  transition: box-shadow .15s, transform .1s;
+  position: relative;
+  overflow: hidden;
+}
+.tool-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--accent, var(--navy2));
+}
+.tool-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.1); transform: translateY(-2px); }
+.tool-icon { font-size: 26px; margin-bottom: 10px; }
+.tool-name { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 5px; }
+.tool-desc { font-size: 11px; color: var(--text2); line-height: 1.5; }
+.tool-new-badge {
+  position: absolute; top: 10px; right: 10px;
+  background: var(--red); color: #fff;
+  font-size: 8px; font-weight: 800;
+  padding: 2px 6px; border-radius: 8px;
+  letter-spacing: 0.5px;
+}
+
+/* ════════════════════════════
+   HR PAGE
+════════════════════════════ */
+.hr-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.hr-card {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 18px;
+  cursor: pointer;
+  transition: box-shadow .15s, transform .1s;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.hr-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--accent, var(--navy2));
+}
+.hr-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.1); transform: translateY(-2px); }
+.hr-card-icon { font-size: 30px; margin-bottom: 10px; }
+.hr-card-name { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 5px; }
+.hr-card-desc { font-size: 11px; color: var(--text2); line-height: 1.5; }
+.hr-leave-summary {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+.hr-leave-item { text-align: center; }
+.hr-leave-num { font-family: 'DM Mono', monospace; font-size: 32px; font-weight: 500; color: var(--navy2); line-height: 1; }
+.hr-leave-num.low { color: var(--orange); }
+.hr-leave-label { font-size: 10px; font-weight: 700; color: var(--text2); text-transform: uppercase; margin-top: 4px; }
+.hr-leave-vsep { width: 1px; height: 50px; background: var(--border); }
+.hr-leave-year { font-size: 11px; color: var(--text2); margin-left: auto; align-self: flex-end; }
+
+/* ════════════════════════════
+   MODAL
+════════════════════════════ */
+.modal-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.45); z-index: 100;
+  align-items: center; justify-content: center;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--white); border-radius: var(--radius);
+  padding: 26px 28px; width: 400px; max-width: 95vw;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.18);
+}
+.modal h3 { font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 18px; }
+.modal label { font-size: 11px; font-weight: 700; color: var(--text2); text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 5px; margin-top: 12px; }
+.modal input, .modal select, .modal textarea {
+  width: 100%; padding: 9px 12px;
+  border: 1.5px solid var(--border); border-radius: 8px;
+  font-family: inherit; font-size: 13px; color: var(--text);
+  background: var(--bg); outline: none; transition: border-color .15s;
+}
+.modal input:focus, .modal select:focus, .modal textarea:focus { border-color: var(--navy2); background:#fff; }
+.modal textarea { resize: vertical; min-height: 70px; }
+.modal-btns { display: flex; gap: 10px; margin-top: 20px; }
+.btn-save { flex:1; padding:10px; background:var(--navy); color:#fff; border:none; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer; font-family:inherit; }
+.btn-save:hover { background:var(--navy2); }
+.btn-cancel { flex:1; padding:10px; background:var(--bg); color:var(--text2); border:1.5px solid var(--border); border-radius:8px; font-size:13px; font-weight:700; cursor:pointer; font-family:inherit; }
+.btn-cancel:hover { background:#e8eaef; }
+
+/* ════════════════════════════
+   SCROLLBAR
+════════════════════════════ */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #ccc; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #aaa; }
+
+</style>
+</head>
+<body>
+<!-- ══════════════════════════════════════
+     LOGIN SCREEN
+══════════════════════════════════════ -->
+<div id="login-screen">
+  <div class="login-card">
+    <div class="login-logo-wrap">
+      <img src="images/RAKSO_logo.png" class="login-logo" alt="Rakso"
+           onerror="this.style.display='none';document.getElementById('login-logo-fb').style.display='flex';">
+      <div class="login-logo-fallback" id="login-logo-fb" style="display:none;">
+        <div class="login-logo-icon">R</div>
+        <div class="login-logo-text">
+          <strong>RAKSO TRAVEL</strong>
+          <span>Air Travel &amp; Tour Inc.</span>
+        </div>
+      </div>
+    </div>
+    <div class="login-divider"></div>
+    <label class="login-label">Username</label>
+    <input class="login-input" id="inp-user" type="text" placeholder="Enter username" autocomplete="off">
+    <label class="login-label">Password</label>
+    <input class="login-input" id="inp-pass" type="password" placeholder="Enter password"
+           onkeydown="if(event.key==='Enter') doLogin()">
+    <button class="login-btn" onclick="doLogin()">LOGIN</button>
+    <div class="login-error" id="login-error">Invalid username or password.</div>
+    <div class="login-footer">
+      RAKSO INTRANET HUB · v3.2<br>
+      <span style="font-size:10px;">Internal use only</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     HUB SCREEN
+══════════════════════════════════════ -->
+<div id="hub-screen">
+
+  <!-- TOP NAV -->
+  <div class="topnav">
+    <img src="images/RAKSO_logo.png" class="topnav-logo" alt="Rakso"
+         onerror="this.style.display='none';">
+    <div>
+      <div class="topnav-brand">RAKSO INTRANET</div>
+      <div class="topnav-sub">Air Travel &amp; Tour Inc.</div>
+    </div>
+    <div class="topnav-spacer"></div>
+    <div class="topnav-date" id="nav-date"></div>
+    <div class="topnav-user">
+      <div class="topnav-info">
+        <div class="topnav-name" id="nav-name">—</div>
+        <div class="topnav-role" id="nav-role">—</div>
+      </div>
+      <div class="topnav-avatar" id="nav-avatar">?</div>
+    </div>
+    <button class="topnav-logout" onclick="doLogout()">⏻ Logout</button>
+  </div>
+
+  <!-- BODY -->
+  <div class="hub-body">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+      <!-- MAIN NAV -->
+      <div class="sb-section-label">Menu</div>
+      <div class="sb-item active" id="sb-dashboard" onclick="showSection('dashboard')">
+        <span class="sb-icon">🏠</span>
+        <span class="sb-label">Dashboard</span>
+      </div>
+      <div class="sb-item" id="sb-notice" onclick="showSection('notice')">
+        <span class="sb-icon">📢</span>
+        <span class="sb-label">Notice</span>
+        <span class="sb-badge" id="sb-notice-badge">5</span>
+      </div>
+      <div class="sb-item" id="sb-tools" onclick="showSection('tools')">
+        <span class="sb-icon">⚙️</span>
+        <span class="sb-label">Automation Tools</span>
+        <span class="sb-badge green" id="sb-tools-badge">—</span>
+      </div>
+      <div class="sb-item" id="sb-hr" onclick="showSection('hr')">
+        <span class="sb-icon">👥</span>
+        <span class="sb-label">HR</span>
+      </div>
+
+      <!-- SYSTEMS -->
+      <div class="sb-section-label" style="margin-top:18px;">Systems</div>
+      <div class="sb-sys-grid">
+        <button class="sys-btn tom" onclick="ql('tom')">TOM</button>
+        <button class="sys-btn tkt" onclick="ql('tkt')">TKT</button>
+        <button class="sys-btn dom" onclick="ql('dom')">DOM</button>
+        <button class="sys-btn hr"  onclick="ql('hr')">HR</button>
+        <button class="sys-btn abs" onclick="ql('abs')">ABS</button>
+      </div>
+
+      <!-- TOOLS BY DEPT -->
+      <div class="sb-section-label" style="margin-top:18px;font-size:8px;">Tools by Dept</div>
+      <div class="sb-dept-item active" id="dept-all" onclick="showToolsDept('all')">
+        <div class="sb-dept-dot" style="background:var(--navy2);"></div>
+        <span class="sb-dept-label">All Tools</span>
+        <span class="sb-dept-count" id="sc-all">—</span>
+      </div>
+      <div class="sb-dept-item" id="dept-operations" onclick="showToolsDept('operations')">
+        <div class="sb-dept-dot" style="background:var(--green);"></div>
+        <span class="sb-dept-label">Operations</span>
+        <span class="sb-dept-count" id="sc-operations">—</span>
+      </div>
+      <div class="sb-dept-item" id="dept-visa" onclick="showToolsDept('visa')">
+        <div class="sb-dept-dot" style="background:var(--purple);"></div>
+        <span class="sb-dept-label">Visa</span>
+        <span class="sb-dept-count" id="sc-visa">—</span>
+      </div>
+      <div class="sb-dept-item" id="dept-finance" onclick="showToolsDept('finance')">
+        <div class="sb-dept-dot" style="background:var(--orange);"></div>
+        <span class="sb-dept-label">Finance</span>
+        <span class="sb-dept-count" id="sc-finance">—</span>
+      </div>
+      <div class="sb-dept-item" id="dept-customer" onclick="showToolsDept('customer')">
+        <div class="sb-dept-dot" style="background:var(--teal);"></div>
+        <span class="sb-dept-label">Customer</span>
+        <span class="sb-dept-count" id="sc-customer">—</span>
+      </div>
+
+    </div><!-- /sidebar -->
+
+    <!-- MAIN CONTENT -->
+    <div class="hub-main">
+
+      <!-- NOTICE BANNER (global) -->
+      <div class="notice-banner">
+        <span class="nb-badge" id="nb-cat">NOTICE</span>
+        <span class="nb-text" id="nb-text">Loading...</span>
+        <span class="nb-date" id="nb-date"></span>
+        <div class="nb-nav">
+          <button class="nb-btn" onclick="nbMove(-1)">‹</button>
+          <button class="nb-btn" onclick="nbMove(1)">›</button>
+        </div>
+      </div>
+
+      <!-- ① DASHBOARD -->
+      <div class="section-page active" id="section-dashboard">
+        <div class="dash-grid">
+
+          <!-- CALENDAR -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">📅 Company Calendar</div>
+              <button onclick="openAddEvent()"
+                style="background:var(--navy);color:#fff;border:none;border-radius:7px;
+                       padding:5px 12px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;">
+                + Add
+              </button>
+            </div>
+            <div class="card-body">
+              <div class="cal-nav">
+                <button class="cal-nav-btn" onclick="calMove(-1)">‹</button>
+                <div class="cal-month" id="cal-month-label"></div>
+                <button class="cal-nav-btn" onclick="calMove(1)">›</button>
+              </div>
+              <div class="cal-legend">
+                <div class="leg-item"><div class="leg-dot" style="background:#c0392b;"></div>Holiday</div>
+                <div class="leg-item"><div class="leg-dot" style="background:#1a4a9a;"></div>Company</div>
+                <div class="leg-item"><div class="leg-dot" style="background:#1a7a3c;"></div>Personal</div>
+                <div class="leg-item"><div class="leg-dot" style="background:#b26000;"></div>Deadline</div>
+              </div>
+              <div class="cal-dow">
+                <span>SUN</span><span>MON</span><span>TUE</span>
+                <span>WED</span><span>THU</span><span>FRI</span><span>SAT</span>
+              </div>
+              <div class="cal-grid" id="cal-grid"></div>
+            </div>
+          </div>
+
+          <!-- MY STATUS -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">👤 My Status</div>
+            </div>
+            <div class="card-body" style="overflow-y:auto;">
+              <div class="status-leave-row">
+                <div class="leave-box">
+                  <div class="leave-box-label">Vacation Leave</div>
+                  <div class="leave-box-num" id="st-vl">5</div>
+                  <div class="leave-box-sub">days remaining</div>
+                </div>
+                <div class="leave-box">
+                  <div class="leave-box-label">Sick Leave</div>
+                  <div class="leave-box-num low" id="st-sl">1</div>
+                  <div class="leave-box-sub">days remaining</div>
+                </div>
+              </div>
+              <button class="leave-apply-btn" onclick="showSection('hr')">
+                🌴 Apply for Leave → Go to HR
+              </button>
+              <div class="status-sub-title">📌 Upcoming This Month</div>
+              <div class="upcoming-list" id="upcoming-list"></div>
+            </div>
+          </div>
+
+          <!-- NOTICE LIST -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">📢 Notice Board</div>
+              <span style="font-size:11px;color:var(--text2);font-weight:600;cursor:pointer;"
+                    onclick="showSection('notice')">View all →</span>
+            </div>
+            <div class="card-body" style="overflow-y:auto;">
+              <div class="notice-list" id="notice-list-dash"></div>
+            </div>
+          </div>
+
+          <!-- STAFF BOARD -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">💬 Staff Board</div>
+              <button class="board-write-btn" onclick="openWritePost()">✏️ Write</button>
+            </div>
+            <div class="card-body" style="overflow-y:auto;">
+              <div class="board-list" id="board-list"></div>
+            </div>
+          </div>
+
+        </div><!-- /dash-grid -->
+      </div><!-- /section-dashboard -->
+
+      <!-- ② NOTICE PAGE -->
+      <div class="section-page" id="section-notice">
+        <div class="page-title">📢 Notice Board</div>
+        <div class="notice-page-list" id="notice-page-list"></div>
+      </div>
+
+      <!-- ③ TOOLS PAGE -->
+      <div class="section-page" id="section-tools">
+        <div class="page-title">⚙️ Automation Tools</div>
+        <div class="tools-search-bar">
+          <input class="tools-search-input" id="tools-search"
+                 placeholder="Search tools..." oninput="renderTools()">
+        </div>
+        <div class="tools-chips" id="tools-chips">
+          <div class="tool-chip active" data-dept="all"         onclick="filterChip(this)">All</div>
+          <div class="tool-chip"        data-dept="operations"  onclick="filterChip(this)">Operations</div>
+          <div class="tool-chip"        data-dept="visa"        onclick="filterChip(this)">Visa</div>
+          <div class="tool-chip"        data-dept="finance"     onclick="filterChip(this)">Finance</div>
+          <div class="tool-chip"        data-dept="customer"    onclick="filterChip(this)">Customer</div>
+        </div>
+        <div class="tools-grid" id="tools-grid"></div>
+      </div>
+
+      <!-- ④ HR PAGE -->
+      <div class="section-page" id="section-hr">
+        <div class="page-title">👥 HR Portal</div>
+        <div class="hr-leave-summary">
+          <div class="hr-leave-item">
+            <div class="hr-leave-num" id="hr-vl">5</div>
+            <div class="hr-leave-label">Vacation Leave</div>
+          </div>
+          <div class="hr-leave-vsep"></div>
+          <div class="hr-leave-item">
+            <div class="hr-leave-num low" id="hr-sl">1</div>
+            <div class="hr-leave-label">Sick Leave</div>
+          </div>
+          <div class="hr-leave-vsep"></div>
+          <div class="hr-leave-item">
+            <div class="hr-leave-num" style="font-size:20px;" id="hr-year">2026</div>
+            <div class="hr-leave-label">Current Year</div>
+          </div>
+          <div class="hr-leave-year">Balances as of today</div>
+        </div>
+        <div class="hr-grid">
+          <div class="hr-card" style="--accent:var(--green);" onclick="hrAction('leave')">
+            <div class="hr-card-icon">🌴</div>
+            <div class="hr-card-name">Leave Application</div>
+            <div class="hr-card-desc">Apply for vacation or sick leave. View approval status.</div>
+          </div>
+          <div class="hr-card" style="--accent:var(--orange);" onclick="hrAction('ot')">
+            <div class="hr-card-icon">⏰</div>
+            <div class="hr-card-name">Overtime Request</div>
+            <div class="hr-card-desc">Submit OT requests for manager approval.</div>
+          </div>
+          <div class="hr-card" style="--accent:var(--navy2);" onclick="hrAction('attendance')">
+            <div class="hr-card-icon">📋</div>
+            <div class="hr-card-name">Attendance</div>
+            <div class="hr-card-desc">View and request corrections for attendance records.</div>
+          </div>
+          <div class="hr-card" style="--accent:var(--purple);" onclick="hrAction('trip')">
+            <div class="hr-card-icon">✈️</div>
+            <div class="hr-card-name">Business Trip</div>
+            <div class="hr-card-desc">Submit business trip requests and expense reports.</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /hub-main -->
+  </div><!-- /hub-body -->
+</div><!-- /hub-screen -->
+
+<!-- ══════════════════════════════════════
+     MODALS
+══════════════════════════════════════ -->
+
+<!-- Add Event Modal -->
+<div class="modal-overlay" id="modal-event">
+  <div class="modal">
+    <h3>📅 Add Calendar Event</h3>
+    <label>Date</label>
+    <input type="date" id="ev-date">
+    <label>Event Title</label>
+    <input type="text" id="ev-title" placeholder="e.g. Team outing">
+    <label>Type</label>
+    <select id="ev-type">
+      <option value="personal">Personal</option>
+      <option value="deadline">Deadline</option>
+      <option value="event">Company Event</option>
+    </select>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeModal('modal-event')">Cancel</button>
+      <button class="btn-save"   onclick="saveEvent()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Write Post Modal -->
+<div class="modal-overlay" id="modal-post">
+  <div class="modal">
+    <h3>✏️ Write Post</h3>
+    <label>Category</label>
+    <select id="post-cat">
+      <option value="suggest">Suggestion</option>
+      <option value="share">Sharing</option>
+      <option value="question">Question</option>
+      <option value="info">Info</option>
+    </select>
+    <label>Title</label>
+    <input type="text" id="post-title" placeholder="Post title">
+    <label>Content</label>
+    <textarea id="post-content" placeholder="Write your message..."></textarea>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeModal('modal-post')">Cancel</button>
+      <button class="btn-save"   onclick="savePost()">Post</button>
+    </div>
+  </div>
+</div>
+<script>
+// ════════════════════════════════════════
+//  DATA
+// ════════════════════════════════════════
+const USERS = {
+  JEONG: { pass:'1234',  role:'Manager',       vl:5,  sl:1  },
+  JONA:  { pass:'1234',  role:'Visa Handler',   vl:8,  sl:3  },
+  ANNA:  { pass:'1234',  role:'Operations',     vl:10, sl:2  },
+  ADMIN: { pass:'admin', role:'Administrator',  vl:12, sl:5  },
+};
+
+const NOTICES = [
+  { cat:'general', label:'GENERAL', title:'Holy Week Office Hours — Apr 17–20, 2026',
+    body:'The office will be closed during Holy Week (Apr 17–20). Skeleton crew will be on duty Apr 18 (Black Saturday). Please coordinate with your team leads.', date:'Mar 24, 2026', unread:true },
+  { cat:'hr', label:'HR', title:'Monthly Sales Report Submission Deadline',
+    body:'All staff are required to submit March 2026 sales reports by March 28 EOD. Late submissions will be noted.', date:'Mar 22, 2026', unread:true },
+  { cat:'system', label:'SYSTEM', title:'Amadeus GDS Maintenance — Mar 28, 02:00–04:00 AM PHT',
+    body:'Amadeus will undergo scheduled maintenance. Ticketing and booking functions will be unavailable during this window.', date:'Mar 21, 2026', unread:false },
+  { cat:'ops', label:'OPS', title:'Korea Visa: New Requirements Effective Apr 1, 2026',
+    body:'Additional supporting documents are now required for Korea group visa applications starting April 1. Please review the updated checklist.', date:'Mar 20, 2026', unread:false },
+  { cat:'finance', label:'FINANCE', title:'Q1 2026 Invoice Audit — Action Required',
+    body:'Finance will conduct a Q1 invoice audit from April 1–5. All departments must prepare and submit Q1 invoice records by March 31.', date:'Mar 18, 2026', unread:false },
+];
+
+const COMPANY_EVENTS = [
+  { date:'2026-03-28', type:'deadline', title:'Sales Report Deadline' },
+  { date:'2026-03-28', type:'event',    title:'Amadeus Maintenance' },
+  { date:'2026-04-01', type:'event',    title:'Korea Visa New Rules Effective' },
+  { date:'2026-04-05', type:'deadline', title:'Q1 Invoice Audit End' },
+  { date:'2026-04-09', type:'holiday',  title:'Araw ng Kagitingan' },
+  { date:'2026-04-17', type:'holiday',  title:'Good Friday' },
+  { date:'2026-04-18', type:'holiday',  title:'Black Saturday' },
+  { date:'2026-04-20', type:'holiday',  title:'Easter Sunday' },
+  { date:'2026-05-01', type:'holiday',  title:'Labor Day' },
+];
+
+const DEFAULT_POSTS = [
+  { id:1, cat:'share',    catLabel:'Sharing',    title:'Korea Group Visa — updated checklist now available!', author:'JONA',  date:'Mar 23, 2026', likes:4,  liked:false },
+  { id:2, cat:'suggest',  catLabel:'Suggestion', title:'Can we add dark mode to the intranet?',               author:'ANNA',  date:'Mar 22, 2026', likes:7,  liked:false },
+  { id:3, cat:'question', catLabel:'Question',   title:'What\'s the cut-off time for same-day TKT issuance?', author:'MARK',  date:'Mar 21, 2026', likes:2,  liked:false },
+  { id:4, cat:'info',     catLabel:'Info',       title:'Reminder: submit OT requests before Friday 5PM',      author:'ADMIN', date:'Mar 20, 2026', likes:5,  liked:false },
+];
+
+const TOOLS = [
+  { id:'passport-ticket-desk',   name:'Passport & Ticket Desk',      desc:'Match passport data with ticket info using AI parsing.',          icon:'🛂', dept:['operations'],          accent:'#1a4a9a', url:'#', isNew:false },
+  { id:'group-ticket-parser',    name:'Group Ticket Parser',          desc:'Bulk-parse airline tickets and extract structured data.',         icon:'✈️', dept:['operations'],          accent:'#1a7a3c', url:'#', isNew:true  },
+  { id:'land-op-quotation',      name:'Land Operator Quotation',      desc:'Auto-generate land supplier quotes from uploaded documents.',     icon:'🏨', dept:['operations','finance'], accent:'#c05000', url:'#', isNew:false },
+  { id:'travel-doc-sender',      name:'Travel Document Sender',       desc:'Compile and send travel documents to clients automatically.',     icon:'📨', dept:['operations','customer'],accent:'#0e7490', url:'#', isNew:false },
+  { id:'voucher-automation',     name:'Voucher Automation',           desc:'Generate hotel and tour vouchers from booking data.',             icon:'🎫', dept:['operations'],          accent:'#7b2fa6', url:'#', isNew:false },
+  { id:'fit-quotation',          name:'Dynamic FIT Quotation',        desc:'Create FIT package quotes dynamically with live pricing.',        icon:'💼', dept:['operations','finance'], accent:'#1a4a9a', url:'#', isNew:false },
+  { id:'korea-visa-internal',    name:'Korea Group Visa (Internal)',  desc:'Internal processing sheet for Korea group visa applications.',    icon:'🇰🇷', dept:['visa'],                accent:'#c0392b', url:'#', isNew:false },
+  { id:'korea-visa-customer',    name:'Korea Group Visa (Customer)',  desc:'Client-facing Korea visa checklist and document guide.',          icon:'📋', dept:['visa','customer'],      accent:'#7b2fa6', url:'#', isNew:false },
+  { id:'visa-application-hub',   name:'Visa Application Hub',         desc:'Centralized hub for all visa application workflows.',             icon:'🗂️', dept:['visa'],                accent:'#0e7490', url:'#', isNew:false },
+  { id:'branch-sales-verifier',  name:'Branch Sales & Receipt Verifier', desc:'Verify and reconcile branch sales and receipt records.',      icon:'🧾', dept:['finance'],              accent:'#1a7a3c', url:'#', isNew:false },
+  { id:'invoice-checker',        name:'Invoice Checker',              desc:'Auto-check invoice entries against booking records.',             icon:'🔍', dept:['finance'],              accent:'#c05000', url:'#', isNew:false },
+  { id:'client-doc-packager',    name:'Client Document Packager',     desc:'Bundle and export client documents for handover.',                icon:'📦', dept:['customer'],             accent:'#1a4a9a', url:'#', isNew:false },
+  { id:'feedback-form-gen',      name:'Feedback Form Generator',      desc:'Generate post-trip client feedback forms automatically.',         icon:'⭐', dept:['customer'],             accent:'#b26000', url:'#', isNew:false },
+];
+
+const QL_URLS = { tom:'#', tkt:'#', dom:'#', hr:'#', abs:'#' };
+
+const CAT_CLASS   = { general:'cat-general', hr:'cat-hr', system:'cat-system', ops:'cat-ops', finance:'cat-finance' };
+const BCAT_CLASS  = { suggest:'bcat-suggest', share:'bcat-share', question:'bcat-question', info:'bcat-info' };
+const DOT_COLOR   = { holiday:'#c0392b', event:'#1a4a9a', deadline:'#b26000', personal:'#1a7a3c' };
+const MONTHS_LONG = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MONTHS_SH   = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+// ════════════════════════════════════════
+//  STATE
+// ════════════════════════════════════════
+let currentUser = null;
+let nbIdx = 0, nbTimer = null;
+let calYear, calMonth;
+let currentDept = 'all';
+
+// ════════════════════════════════════════
+//  AUTH
+// ════════════════════════════════════════
+function doLogin() {
+  const userInput = document.getElementById('inp-user').value.trim().toUpperCase();
+  const pass      = document.getElementById('inp-pass').value;
+  const err       = document.getElementById('login-error');
+  err.classList.remove('show');
+
+  const user  = userInput || 'JEONG';
+  const found = USERS[user];
+
+  if (found && (pass === '' || found.pass === pass)) {
+    currentUser = { key: user, ...found };
+    enterHub();
+    return;
+  }
+  err.textContent = 'Invalid username or password.';
+  err.classList.add('show');
+}
+
+function enterHub() {
+  const u = currentUser;
+
+  // nav
+  document.getElementById('nav-name').textContent   = u.key;
+  document.getElementById('nav-role').textContent   = u.role;
+  document.getElementById('nav-avatar').textContent = u.key.charAt(0);
+
+  // date
+  const now = new Date();
+  document.getElementById('nav-date').textContent =
+    now.toLocaleDateString('en-PH', { weekday:'short', year:'numeric', month:'short', day:'numeric' });
+
+  // leave
+  document.getElementById('st-vl').textContent  = u.vl;
+  document.getElementById('st-sl').textContent  = u.sl;
+  document.getElementById('hr-vl').textContent  = u.vl;
+  document.getElementById('hr-sl').textContent  = u.sl;
+  document.getElementById('hr-year').textContent = now.getFullYear();
+  if (u.sl <= 2) {
+    document.getElementById('st-sl').classList.add('low');
+    document.getElementById('hr-sl').classList.add('low');
+  }
+
+  // calendar init
+  calYear  = now.getFullYear();
+  calMonth = now.getMonth();
+
+  // screens
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('hub-screen').classList.add('active');
+
+  // render
+  renderBanner();
+  resetNTimer();
+  renderCalendar();
+  renderNoticeDash();
+  renderNoticePage();
+  renderBoard();
+  renderTools();
+  updateSidebarCounts();
+}
+
+function doLogout() {
+  currentUser = null;
+  document.getElementById('login-screen').style.display = 'flex';
+  document.getElementById('hub-screen').classList.remove('active');
+  document.getElementById('inp-user').value = '';
+  document.getElementById('inp-pass').value = '';
+  document.getElementById('login-error').classList.remove('show');
+  showSection('dashboard');
+}
+
+// ════════════════════════════════════════
+//  NOTICE BANNER
+// ════════════════════════════════════════
+function renderBanner() {
+  const n = NOTICES[nbIdx];
+  document.getElementById('nb-cat').textContent  = n.label;
+  document.getElementById('nb-text').textContent = n.title;
+  document.getElementById('nb-date').textContent = n.date;
+}
+function nbMove(dir) {
+  nbIdx = (nbIdx + dir + NOTICES.length) % NOTICES.length;
+  renderBanner();
+  resetNTimer();
+}
+function resetNTimer() {
+  clearInterval(nbTimer);
+  nbTimer = setInterval(() => nbMove(1), 5000);
+}
+
+// ════════════════════════════════════════
+//  CALENDAR
+// ════════════════════════════════════════
+function getUserEvents() {
+  try { return JSON.parse(localStorage.getItem('rakso_events') || '[]'); } catch { return []; }
+}
+function saveUserEvents(arr) {
+  localStorage.setItem('rakso_events', JSON.stringify(arr));
+}
+function getEventsForDate(dateStr) {
+  return [
+    ...COMPANY_EVENTS.filter(e => e.date === dateStr),
+    ...getUserEvents().filter(e => e.date === dateStr),
+  ];
+}
+
+function renderCalendar() {
+  document.getElementById('cal-month-label').textContent =
+    `${MONTHS_LONG[calMonth]} ${calYear}`;
+
+  const firstDay    = new Date(calYear, calMonth, 1).getDay();
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+  const today       = new Date();
+  const todayStr    = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+
+  let html = '';
+  for (let i = 0; i < firstDay; i++) html += `<div class="cal-cell empty"></div>`;
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dateStr = `${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const isToday = dateStr === todayStr;
+    const dow     = (firstDay + d - 1) % 7;
+    const events  = getEventsForDate(dateStr);
+    const dots    = events.slice(0,3).map(e =>
+      `<div class="cal-dot" style="background:${DOT_COLOR[e.type]||'#999'};"></div>`
+    ).join('');
+
+    let cls = 'cal-cell';
+    if (isToday)  cls += ' today';
+    if (dow === 0) cls += ' sunday';
+    if (dow === 6) cls += ' saturday';
+
+    const titles = events.map(e => e.title).join(', ');
+    html += `
+      <div class="${cls}" onclick="openAddEvent('${dateStr}')" title="${titles}">
+        <div class="cal-num">${d}</div>
+        <div class="cal-dots">${dots}</div>
+      </div>`;
+  }
+  document.getElementById('cal-grid').innerHTML = html;
+  renderUpcoming();
+}
+
+function calMove(dir) {
+  calMonth += dir;
+  if (calMonth > 11) { calMonth = 0; calYear++; }
+  if (calMonth < 0)  { calMonth = 11; calYear--; }
+  renderCalendar();
+}
+
+function renderUpcoming() {
+  const ym  = `${calYear}-${String(calMonth+1).padStart(2,'0')}`;
+  const all = [
+    ...COMPANY_EVENTS.filter(e => e.date.startsWith(ym)),
+    ...getUserEvents().filter(e => e.date.startsWith(ym)),
+  ].sort((a,b) => a.date.localeCompare(b.date));
+
+  const TYPE_MAP = {
+    holiday:  { cls:'holiday',  tag:'tag-holiday',  label:'Holiday'  },
+    deadline: { cls:'deadline', tag:'tag-deadline', label:'Deadline' },
+    personal: { cls:'personal', tag:'tag-personal', label:'Personal' },
+    event:    { cls:'',         tag:'tag-event',    label:'Event'    },
+  };
+
+  const el = document.getElementById('upcoming-list');
+  if (!all.length) {
+    el.innerHTML = `<div style="color:var(--text2);font-size:12px;padding:8px 0;">No events this month.</div>`;
+    return;
+  }
+  el.innerHTML = all.map(e => {
+    const t  = TYPE_MAP[e.type] || TYPE_MAP.event;
+    const dd = e.date.slice(8);
+    const mm = MONTHS_SH[parseInt(e.date.slice(5,7))-1];
+    return `
+      <div class="upcoming-item ${t.cls}">
+        <div class="upcoming-date">${mm} ${dd}</div>
+        <div class="upcoming-text">${e.title}</div>
+        <span class="upcoming-tag ${t.tag}">${t.label}</span>
+      </div>`;
+  }).join('');
+}
+
+// ════════════════════════════════════════
+//  NOTICE — DASHBOARD
+// ════════════════════════════════════════
+function renderNoticeDash() {
+  const el = document.getElementById('notice-list-dash');
+  el.innerHTML = NOTICES.map(n => `
+    <div class="notice-item" onclick="showSection('notice')">
+      <span class="notice-cat ${CAT_CLASS[n.cat]}">${n.label}</span>
+      <div class="notice-content">
+        <div class="notice-title">${n.title}</div>
+        <div class="notice-meta">${n.date}</div>
+      </div>
+      ${n.unread ? '<div class="notice-unread-dot"></div>' : ''}
+    </div>`).join('');
+}
+
+// ════════════════════════════════════════
+//  NOTICE — FULL PAGE
+// ════════════════════════════════════════
+function renderNoticePage() {
+  const el = document.getElementById('notice-page-list');
+  el.innerHTML = NOTICES.map(n => `
+    <div class="notice-page-card">
+      <div class="notice-page-top">
+        <span class="notice-cat ${CAT_CLASS[n.cat]}">${n.label}</span>
+        <div class="notice-page-title">${n.title}</div>
+        ${n.unread ? '<div class="notice-unread-dot"></div>' : ''}
+      </div>
+      <div class="notice-page-body">${n.body}</div>
+      <div class="notice-page-date">📅 ${n.date}</div>
+    </div>`).join('');
+}
+
+// ════════════════════════════════════════
+//  STAFF BOARD
+// ════════════════════════════════════════
+function loadPosts() {
+  try {
+    return JSON.parse(localStorage.getItem('rakso_posts') || 'null') || DEFAULT_POSTS;
+  } catch { return DEFAULT_POSTS; }
+}
+function savePosts(arr) { localStorage.setItem('rakso_posts', JSON.stringify(arr)); }
+
+function renderBoard() {
+  const posts = loadPosts();
+  const el    = document.getElementById('board-list');
+  if (!posts.length) {
+    el.innerHTML = `<div style="color:var(--text2);font-size:12px;padding:10px 0;">No posts yet.</div>`;
+    return;
+  }
+  el.innerHTML = posts.map(p => `
+    <div class="board-item">
+      <div class="board-top">
+        <span class="board-cat ${BCAT_CLASS[p.cat]}">${p.catLabel}</span>
+        <span class="board-title">${p.title}</span>
+      </div>
+      <div class="board-meta">
+        <span>${p.author} · ${p.date}</span>
+        <div class="board-like">
+          <button onclick="toggleLike(${p.id},event)">${p.liked?'❤️':'🤍'}</button>
+          <span id="like-${p.id}">${p.likes}</span>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function toggleLike(id, e) {
+  e.stopPropagation();
+  const posts = loadPosts();
+  const p = posts.find(x => x.id === id);
+  if (!p) return;
+  p.liked = !p.liked;
+  p.likes += p.liked ? 1 : -1;
+  savePosts(posts);
+  renderBoard();
+}
+
+// ════════════════════════════════════════
+//  TOOLS
+// ════════════════════════════════════════
+function renderTools() {
+  const q    = (document.getElementById('tools-search')?.value || '').toLowerCase();
+  const dept = currentDept;
+  const grid = document.getElementById('tools-grid');
+  const filtered = TOOLS.filter(t => {
+    const matchDept = dept === 'all' || t.dept.includes(dept);
+    const matchQ    = !q || t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q);
+    return matchDept && matchQ;
+  });
+  if (!filtered.length) {
+    grid.innerHTML = `<div style="color:var(--text2);font-size:13px;grid-column:1/-1;">No tools found.</div>`;
+    return;
+  }
+  grid.innerHTML = filtered.map(t => `
+    <div class="tool-card" style="--accent:${t.accent};" onclick="openTool('${t.id}')">
+      ${t.isNew ? '<div class="tool-new-badge">NEW</div>' : ''}
+      <div class="tool-icon">${t.icon}</div>
+      <div class="tool-name">${t.name}</div>
+      <div class="tool-desc">${t.desc}</div>
+    </div>`).join('');
+}
+
+function filterChip(el) {
+  document.querySelectorAll('.tool-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  currentDept = el.dataset.dept;
+  renderTools();
+  // sync sidebar dept
+  document.querySelectorAll('.sb-dept-item').forEach(d => d.classList.remove('active'));
+  const sb = document.getElementById(`dept-${currentDept}`);
+  if (sb) sb.classList.add('active');
+}
+
+function showToolsDept(dept) {
+  currentDept = dept;
+  document.querySelectorAll('.sb-dept-item').forEach(d => d.classList.remove('active'));
+  const sb = document.getElementById(`dept-${dept}`);
+  if (sb) sb.classList.add('active');
+  // sync chip
+  document.querySelectorAll('.tool-chip').forEach(c => {
+    c.classList.toggle('active', c.dataset.dept === dept);
+  });
+  showSection('tools');
+  renderTools();
+}
+
+function openTool(id) {
+  const t = TOOLS.find(x => x.id === id);
+  if (!t) return;
+  if (t.url && t.url !== '#') { window.open(t.url, '_blank'); return; }
+  alert(`🚀 "${t.name}" will be available soon.\n\nPhase 2 integration in progress.`);
+}
+
+function updateSidebarCounts() {
+  const depts = ['all','operations','visa','finance','customer'];
+  depts.forEach(d => {
+    const count = d === 'all'
+      ? TOOLS.length
+      : TOOLS.filter(t => t.dept.includes(d)).length;
+    const el = document.getElementById(`sc-${d}`);
+    if (el) el.textContent = count;
+  });
+  const sbTools = document.getElementById('sb-tools-badge');
+  if (sbTools) sbTools.textContent = TOOLS.length;
+  const sbNotice = document.getElementById('sb-notice-badge');
+  if (sbNotice) sbNotice.textContent = NOTICES.filter(n => n.unread).length;
+}
+
+// ════════════════════════════════════════
+//  SECTION NAV
+// ════════════════════════════════════════
+function showSection(name) {
+  ['dashboard','notice','tools','hr'].forEach(s => {
+    document.getElementById(`section-${s}`).classList.toggle('active', s === name);
+    const sb = document.getElementById(`sb-${s}`);
+    if (sb) sb.classList.toggle('active', s === name);
+  });
+}
+
+// ════════════════════════════════════════
+//  HR ACTIONS
+// ════════════════════════════════════════
+function hrAction(type) {
+  const msgs = {
+    leave:      '🌴 Leave Application\n\nPhase 2: Connected to HR System.',
+    ot:         '⏰ Overtime Request\n\nPhase 2: Connected to HR System.',
+    attendance: '📋 Attendance Records\n\nPhase 2: Connected to HR System.',
+    trip:       '✈️ Business Trip Request\n\nPhase 2: Connected to HR System.',
+  };
+  alert(msgs[type] || 'Coming soon.');
+}
+
+// ════════════════════════════════════════
+//  QUICK LINKS
+// ════════════════════════════════════════
+function ql(key) {
+  const url = QL_URLS[key];
+  if (url && url !== '#') { window.open(url, '_blank'); return; }
+  alert(`🔗 "${key.toUpperCase()}" system link will be configured in Phase 2.`);
+}
+
+// ════════════════════════════════════════
+//  MODALS
+// ════════════════════════════════════════
+function openAddEvent(dateStr) {
+  document.getElementById('ev-date').value  = dateStr || '';
+  document.getElementById('ev-title').value = '';
+  document.getElementById('ev-type').value  = 'personal';
+  document.getElementById('modal-event').classList.add('open');
+}
+function openWritePost() {
+  document.getElementById('post-cat').value     = 'suggest';
+  document.getElementById('post-title').value   = '';
+  document.getElementById('post-content').value = '';
+  document.getElementById('modal-post').classList.add('open');
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+function saveEvent() {
+  const date  = document.getElementById('ev-date').value;
+  const title = document.getElementById('ev-title').value.trim();
+  const type  = document.getElementById('ev-type').value;
+  if (!date || !title) { alert('Please fill in date and title.'); return; }
+  const arr = getUserEvents();
+  arr.push({ date, type, title });
+  saveUserEvents(arr);
+  closeModal('modal-event');
+  renderCalendar();
+}
+function savePost() {
+  const cat   = document.getElementById('post-cat').value;
+  const title = document.getElementById('post-title').value.trim();
+  if (!title) { alert('Please enter a title.'); return; }
+  const catLabels = { suggest:'Suggestion', share:'Sharing', question:'Question', info:'Info' };
+  const posts  = loadPosts();
+  const now    = new Date();
+  const ds     = `${MONTHS_SH[now.getMonth()]} ${now.getDate()}, ${now.getFullYear()}`;
+  posts.unshift({ id:Date.now(), cat, catLabel:catLabels[cat], title, author: currentUser?.key || 'ME', date:ds, likes:0, liked:false });
+  savePosts(posts);
+  closeModal('modal-post');
+  renderBoard();
+}
+
+// close modal on overlay click
+document.querySelectorAll('.modal-overlay').forEach(el => {
+  el.addEventListener('click', function(e) {
+    if (e.target === this) this.classList.remove('open');
+  });
+});
+
+// ════════════════════════════════════════
+//  INIT — login screen default flex
+// ════════════════════════════════════════
+document.getElementById('login-screen').style.display = 'flex';
+</script>
+</body>
+</html>
